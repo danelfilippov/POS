@@ -1,0 +1,19 @@
+services:
+  postgresql:
+    image: postgres
+    container_name: POS
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_HOST=localhost
+      - POSTGRES_USER=POS
+      - POSTGRES_PASSWORD=POS
+      - POSTGRES_DB=POS
+    command: postgres
+    restart: always
+
+  redis:
+    image: redis:alpine
+    container_name: redis-POS
+    ports:
+      - "6379:6379"
